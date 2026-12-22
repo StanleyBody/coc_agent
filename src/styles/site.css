@@ -14,8 +14,6 @@
     left: 0;
     right: 0;
     height: 70px;
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
     border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
@@ -27,8 +25,22 @@
 
 .navbar.scrolled {
     height: 60px;
-    background: var(--bg-secondary);
     box-shadow: var(--shadow-md);
+}
+
+/* 毛玻璃背景放在偽元素：backdrop-filter 若在 .navbar 上，會讓 position: fixed 的手機選單以導航列為定位基準 */
+.navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    transition: background var(--transition-normal);
+}
+
+.navbar.scrolled::before {
+    background: var(--bg-secondary);
 }
 
 .navbar-brand {
@@ -628,6 +640,10 @@
     
     .navbar-nav.active {
         transform: translateX(0);
+    }
+
+    .navbar.scrolled .navbar-nav {
+        top: 60px;
     }
     
     .nav-link {
